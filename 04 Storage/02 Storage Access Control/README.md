@@ -1,9 +1,3 @@
-# Azure Storage Access Management Lab
-
-A hands-on lab, built and tested with the **Azure CLI**, that implements, breaks and hardens every major way of controlling access to Azure Storage. It covers shared keys, SAS tokens, Microsoft Entra ID with RBAC and ABAC, managed identities, Data Lake ACLs, anonymous access, network controls, hardening and audit logging.
-
-> **Why this project:** misconfigured storage is one of the most common causes of cloud data exposure. I wanted to understand not just *how* each access mechanism works, but *where it fails* and how the mechanisms interact, by testing each one against a real storage account.
-
 ## Skills demonstrated
 
 | Area | What I practised |
@@ -11,24 +5,9 @@ A hands-on lab, built and tested with the **Azure CLI**, that implements, breaks
 | Cloud security | Least privilege, defence in depth, removing credential-based access, auditing |
 | Identity and access | Microsoft Entra ID, Azure RBAC, ABAC conditions, service principals, managed identities |
 | Azure Storage | Blob, Data Lake Storage Gen2, Azure Files access models, SAS types, firewalls, private endpoints |
-| Tooling | Azure CLI (Bash), `curl` against the REST API, Azure portal, Log Analytics and KQL |
+| Tooling | Azure CLI (Bash), `curl` against the REST API, Azure portal, Log Analytics |
 | Troubleshooting | Diagnosing `AuthorizationPermissionMismatch`, `AuthorizationFailure`, `KeyBasedAuthenticationNotPermitted` and similar errors |
 | Documentation | Step-by-step runbook with expected results and checkpoint questions |
-
-## How access to a storage account is decided
-
-A request has to pass every layer that applies:
-
-```mermaid
-flowchart LR
-    A[Client request] --> B{Network layer<br/>firewall / private endpoint}
-    B -->|blocked| X[403 AuthorizationFailure]
-    B -->|allowed| C{Authentication<br/>Entra ID / SAS / Key / Anonymous}
-    C --> D{Authorization<br/>RBAC + ABAC}
-    D -->|no matching role| Y[403 AuthorizationPermissionMismatch]
-    D -->|allowed| E{Data-level<br/>ACLs on ADLS Gen2}
-    E --> F[Data returned]
-```
 
 ## What the lab covers
 
@@ -45,7 +24,7 @@ flowchart LR
 | 8 | Azure Files | Compared key, SAS, identity-based SMB access, share-level RBAC and NTFS permissions |
 | 9 | Network controls | Default-deny firewall, IP rules, private endpoint design |
 | 10 | Hardening | Disabled shared key access and re-tested every mechanism |
-| 11 | Monitoring | Diagnostic logs to Log Analytics; KQL queries by authentication type |
+
 
 ## Key findings and lessons
 
