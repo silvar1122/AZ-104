@@ -3,36 +3,6 @@
 A hands-on lab where I extended an **Azure file share** to a **Windows Server** using **Azure File Sync**. I created a Storage Sync Service, built a sync group, registered a server, and watched files synchronise in both directions, with cloud tiering keeping the local disk lean.
 
 
-## Skills demonstrated
-
-| Area | What I practised |
-|---|---|
-| Hybrid cloud | Connecting an on-premises style Windows Server to Azure storage |
-| Azure Storage | Azure Files shares, storage accounts, sync topology |
-| Windows Server administration | Installing the sync agent, registering a server, volumes and NTFS paths |
-| Architecture | Sync groups, cloud and server endpoints, cloud tiering policies |
-| Troubleshooting | Reading sync health, understanding change detection and sync direction |
-| Documentation | A repeatable runbook with concepts, limits and lessons learned |
-
-## Architecture
-
-```mermaid
-flowchart LR
-    subgraph Azure
-        SSS[Storage Sync Service]
-        SG[Sync group]
-        CE[(Cloud endpoint<br/>Azure file share)]
-        SSS --> SG
-        SG --> CE
-    end
-    subgraph On-premises / VM
-        S1[Registered Windows Server 1<br/>server endpoint: F:\Data]
-        S2[Registered Windows Server 2<br/>server endpoint: F:\Shared]
-    end
-    SG <-->|sync| S1
-    SG <-->|sync| S2
-```
-
 ## Core concepts and limits
 
 | Component | What it is | Limits and rules |
