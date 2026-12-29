@@ -14,7 +14,6 @@ A hands-on lab where I extended an **Azure file share** to a **Windows Server** 
 | **Server endpoint** | A specific folder on a registered server that participates in a sync group | Must be an **NTFS path** on the registered server and must **not be on the system volume** |
 | **Cloud tiering** | Optional feature that keeps hot files locally and replaces cold files with pointers recalled on demand | Configured per server endpoint, using free-space and date policies |
 
-> The limits above are the ones I worked with in the lab. Microsoft revises scale targets over time, so check the current Azure File Sync documentation before designing a production deployment.
 
 ## What I built
 
