@@ -2,7 +2,6 @@
 
 A hands-on lab where I extended an **Azure file share** to a **Windows Server** using **Azure File Sync**. I created a Storage Sync Service, built a sync group, registered a server, and watched files synchronise in both directions, with cloud tiering keeping the local disk lean.
 
-> **Why this project:** many organisations still run on-premises file servers but want cloud durability, backup and central management without a disruptive migration. Azure File Sync is Microsoft's hybrid answer, and I wanted to understand how its components fit together and where the limits and gotchas are.
 
 ## Skills demonstrated
 
