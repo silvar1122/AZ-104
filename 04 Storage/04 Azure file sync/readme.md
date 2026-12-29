@@ -51,30 +51,3 @@ A hands-on lab where I extended an **Azure file share** to a **Windows Server** 
 | Sync errors on specific files | Unsupported characters, locked files or path length | Check the error details on the server endpoint |
 | Local disk still full with tiering on | Free-space policy not reached, or files recently accessed | Review the tiering policy; allow time for tiering to run |
 
-## Cleanup
-
-```bash
-# Remove server endpoints and the registration first, then everything else
-az group delete -n $RG --yes --no-wait
-```
-
-Deleting a sync group requires its endpoints to be removed first, and a registered server must be unregistered from the Storage Sync Service before the service is deleted. Leftover registrations can cause delete operations to fail.
-
-## What I would explore next
-
-- Adding a **second server endpoint** to see multi-site synchronisation
-- Combining sync with **Azure Backup for file shares** and **share snapshots**
-- Securing the setup with **private endpoints** and identity-based access
-- Monitoring sync health with **Azure Monitor alerts**
-- Comparing File Sync to **Azure Storage Mover** and **Robocopy** for one-off migrations
-
-## Related labs
-
-- Azure Storage Access Management Lab
-- Azure Storage Encryption Lab
-- Azure Files Lab
-
-## About me
-
-**Your Name**: Cloud / Security Engineer in training
-[LinkedIn](https://www.linkedin.com/in/your-profile) | [GitHub](https://github.com/your-username) | your.email@example.com
