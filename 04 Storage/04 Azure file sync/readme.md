@@ -29,27 +29,6 @@ A hands-on lab where I extended an **Azure file share** to a **Windows Server** 
 | 8 | Tested **two-way sync**: created files on the server, then in the Azure share | Server changes sync quickly; changes made directly in the share are picked up by a change-detection job |
 | 9 | Checked **sync health** in the portal and cleaned up | Health, errors and file counts are visible per endpoint |
 
-### Example commands
-
-```bash
-# Create the sync service and a sync group
-az extension add --name storagesync
-
-az storagesync create -g $RG -n sss-lab -l $LOC
-
-az storagesync sync-group create -g $RG --storage-sync-service sss-lab -n sg-lab
-
-# Add the Azure file share as the cloud endpoint
-az storagesync sync-group cloud-endpoint create -g $RG --storage-sync-service sss-lab --sync-group-name sg-lab -n ce-lab --storage-account $SA_ID --azure-file-share-name lab-share
-```
-
-```powershell
-# On the Windows Server: after installing the agent, register the server
-Register-AzStorageSyncServer -ResourceGroupName $RG -StorageSyncServiceName sss-lab
-
-# Trigger detection of changes made directly in the Azure file share
-Invoke-AzStorageSyncChangeDetection -ResourceGroupName $RG -StorageSyncServiceName sss-lab -SyncGroupName sg-lab -CloudEndpointName ce-lab
-```
 
 ## Key findings and lessons
 
